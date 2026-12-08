@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>东亚最低生育率导读</title>
+<meta name="claude:search" content="易富贤《中国能否找到东亚最低生育率的解决方案？》（Social Research 2026 冬季号）的中文图解导读。页面用动态图表和可交互演示解释论文的核心论点：人口预测失误、儒家文化与经济基础的瓦解、密度与晚育的生态生理约束、婚姻市场错配，以及“再生障碍性贫血”式的人口衰退。风格类似报纸图解版面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a careful explainer of an academic essay, newspaper graphics-desk tone
+   IDEA a medical chart for a population: the essay's own metaphor is blood loss vs aplastic anaemia
+   PICTURE births collapsing below the 2016 projection, bars drawn in blood red on a deep red band
+   COLOUR white ground, near-black ink, blood red #b3121f leading, slate #44515c support, pale rose for ghosts
+   TYPE Noto Serif SC 900 for titles + Noto Sans SC for text
+   LAYOUT red band: title & thesis left-top, hero chart full width below; then sections, each text beside its demo; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121012);--ink:light-dark(#141214,#ece8e9);--mute:light-dark(#5b5f66,#a7a3a6);--red:light-dark(#b3121f,#ff5a66);--band:light-dark(#8e0d18,#3a070c);--rose:light-dark(#f3c9cc,#6b2a30);--slate:light-dark(#44515c,#9fb0bd);--line:light-dark(#e3dfe0,#2d282b);--panel:light-dark(#f6f3f3,#1b181a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,50px);font-weight:900}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:14px}
+h3{font-size:18px;font-weight:600}
+p{margin:0 0 12px}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--band);color:#fff}
+.hero .meta{color:#f5cfd2;font-size:14px;margin:10px 0 18px}
+.thesis{font-size:17px;max-width:64ch;color:#fff}
+.hero .fig{min-height:330px;margin-top:22px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px "Noto Sans SC",sans-serif}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px}
+.nav a:hover{background:var(--panel)}
+.sec{border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:start}
+.lead{font-size:17px}
+.src{font-size:13px;color:var(--mute)}
+.panel{background:var(--panel);border-radius:10px;padding:18px}
+.big{font-family:"Noto Serif SC",serif;font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--red);white-space:nowrap}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bar{height:18px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--slate);width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.bar i.hot{background:var(--red)}
+.row b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--red)}
+button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--red);height:32px}
+.out{font-size:15px;margin-top:8px}
+.out strong{color:var(--red)}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.link{text-align:left;border-width:2px;border-radius:14px;padding:12px;min-height:110px;display:block;width:100%}
+.link .t{font-weight:700;display:block}
+.link .d{font-size:13px;color:var(--mute);display:block;margin-top:4px;line-height:1.5}
+.link.weak{border-color:var(--red)}
+.link.ok{border-color:var(--slate);background:var(--panel)}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;background:var(--red);transition:width .6s}
+ol.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--red)}
+ol.tl li{position:relative;padding:0 0 16px 18px}
+ol.tl li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+ol.tl .y{font-weight:700;font-variant-numeric:tabular-nums;margin-right:8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+.note{border-left:3px solid var(--slate);padding:4px 0 4px 14px;color:var(--mute);font-size:14px}
+footer{font-size:13px;color:var(--mute)}
+footer a{color:var(--red)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.row{grid-template-columns:7em minmax(0,1fr) 4em}table{font-size:13px}th,td{padding:6px 4px}.hero .fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="wrap">
+  <h1>中国能否破解东亚最低生育率？</h1>
+  <div class="meta">易富贤（Fuxian Yi）· <i>Social Research</i> 第 93 卷第 4 期 · 2026 年冬 · 第 951 页起</div>
+  <p class="thesis">作者认为：一胎、二胎、三胎政策都建立在错误的人口预测上；现代化瓦解了儒家生育观及其经济基础，高密度、晚育又从生态和生理上压低生育；一胎化进一步破坏了“生育生态”，中国正面临人口的“再生障碍性贫血”。补贴修修补补无效，需要一个以生物学为基础的新范式，恢复人口的“造血”能力。</p>
+  <div class="fig" id="heroFig"><svg id="hero" role="img" aria-label="中国出生人口柱状图，2025 年实际出生 792 万，远低于 2016 年预测的 1433 万"></svg></div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="章节">
+ <a href="#forecast">预测为何错了</a><a href="#anemia">再生障碍性贫血</a><a href="#density">密度与房价</a><a href="#marriage">婚姻市场</a><a href="#chain">最弱一环</a><a href="#future">未来推演</a><a href="#timeline">时间线</a><a href="#sources">资料说明</a>
+</nav>
+
+<section class="band sec" id="forecast"><div class="wrap two">
+ <div>
+  <h2>一胎化源于一个夸大四倍的预测</h2>
+  <p class="lead">1980 年，导弹科学家宋健团队预测：若不控制，中国人口将从约 10 亿增长到 2080 年的 42.6 亿。一胎政策由此出台。</p>
+  <p>作者认为，随着社会经济发展，生育率本会自然下降，人口大约在 16 亿见顶，根本不需要强制控制。1991 年总和生育率（TFR）已跌破更替水平，政策本应在那时结束。</p>
+  <p>但官方数字一再被上调：2000 年人口普查测得 TFR 为 <b>1.22</b>，后来却被“调整”为 <b>1.8</b>。高估的生育率，又让后来的二胎、三胎政策继续建立在错误的基础上。</p>
+  <p class="src">来源：论文首页。</p>
+ </div>
+ <div class="panel">
+  <h3>同一个起点，三条人口曲线</h3>
+  <div class="ctrl" role="group" aria-label="选择曲线">
+   <button data-c="song" aria-pressed="true">宋健 1980 年预测</button><button data-c="yi" aria-pressed="true">作者：自然见顶</button><button data-c="real" aria-pressed="true">实际走势</button>
+  </div>
+  <div class="fig" style="min-height:300px"><svg id="proj" role="img" aria-label="人口预测对比曲线"></svg></div>
+  <p class="src">曲线为示意：起点、42.6 亿与 16 亿峰值来自论文；“实际走势”按约 14 亿见顶、2022 年开始下降示意。</p>
+ </div>
+</div></section>
+
+<section class="band sec" id="anemia"><div class="wrap two">
+ <div>
+  <h2>失血能再生，再生障碍性贫血不能</h2>
+  <p class="lead">古代中国也经历过战争和饥荒导致的人口锐减，但很快恢复，就像正常人失血后骨髓会造血补回。</p>
+  <p>现代低生育率下的人口萎缩则像<b>再生障碍性贫血</b>：问题不在一次失血，而在“造血系统”本身衰竭。每一代人都只能补回上一代的一部分。</p>
+  <p>右侧演示用最简单的规则：<b>下一代人数 = 上一代 × TFR ÷ 2.1</b>。先给人口一次 40% 的“失血”冲击，再看不同生育率下能否恢复。</p>
+  <p class="src">比喻来自论文摘要与作者 2023 年评论《China is dying out》。演示模型为简化示意，不是论文的计算。</p>
+ </div>
+ <div class="panel">
+  <div class="ctrl" role="group" aria-label="生育率预设">
+   <button data-t="5.5">古代 ≈5.5</button><button data-t="2.1">更替水平 2.1</button><button data-t="1.15">日本 2024：1.15</button><button data-t="1.0">中国 ≈1.0</button><button data-t="0.72">台湾 2025：0.72</button>
+  </div>
+  <label for="tfr">总和生育率 TFR：<b id="tfrv">1.0</b></label>
+  <input type="range" id="tfr" min="0.6" max="6" step="0.01" value="1.0">
+  <label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="shock" checked style="width:20px;height:20px;accent-color:var(--red)"> 第 0 代遭受 40% 的“失血”冲击</label>
+  <div class="fig" style="min-height:280px"><svg id="gen" role="img" aria-label="四代人口规模圆圈演示"></svg></div>
+  <p class="out" id="genOut"></p>
+ </div>
+</div></section>
+
+<section class="band sec" id="density"><div class="wrap two">
+ <div>
+  <h2>密度越高，生得越少</h2>
+  <p class="lead">作者援引生态学规律：密度抑制细菌、植物和动物种群的增长，人类也不例外。</p>
+  <p>东京各区、伦敦、纽约、上海都呈现同样规律：人口密度与生育率负相关。高密度推高房价，房价收入比越高，生育越少。</p>
+  <p>中国的房价收入比远超日本、泡沫更大。要靠降低密度和房价来提升生育，等于拆掉重建城市，可能引发金融危机。</p>
+  <p class="src">来源：论文摘要（“高城市密度”是生态约束之一）；作者 2026 年 1 月评论。</p>
+ </div>
+ <div class="panel">
+  <h3>每平方公里建成区住多少人</h3>
+  <p class="src" style="margin:0">每个方块代表 1 平方公里，每个点约 100 人。</p>
+  <div class="fig" style="min-height:300px"><svg id="dens" role="img" aria-label="美国、东京、中国平均、中国一二线热点区的人口密度点阵对比"></svg></div>
+ </div>
+</div></section>
+
+<section class="band sec" id="marriage"><div class="wrap two">
+ <div>
+  <h2>婚姻市场错配：男多女少，学历倒挂</h2>
+  <p class="lead">几十年的性别选择性流产，造成育龄女性严重短缺；女性受教育程度反超，又制造了“剩女”现象。</p>
+  <p>同一代人：6 岁时男女比是 119 比 100，进大学时却只有 59 比 100。更多男性找不到妻子，更多偏好更高学历丈夫的女性保持未婚。</p>
+  <p>结婚越来越晚，未婚越来越多，而日本的经验显示，初婚年龄和 25–29 岁女性未婚比例都与生育率负相关。2025 到 2050 年，贡献 85% 出生的 20–34 岁女性将从 1.05 亿降到 5800 万。</p>
+  <p class="src">来源：作者 2026 年 1 月评论；论文摘要提到“婚姻障碍”。</p>
+ </div>
+ <div class="panel" id="marBars">
+  <h3>同一批孩子：男女比（女 = 100）</h3>
+  <div class="row"><span>2010 年 6 岁</span><div class="bar"><i class="hot" data-w="119" data-max="130"></i></div><b>119</b></div>
+  <div class="row"><span>2022 年本科录取</span><div class="bar"><i data-w="59" data-max="130"></i></div><b>59</b></div>
+  <h3 style="margin-top:18px">25–29 岁女性未婚比例</h3>
+  <div class="row"><span>2000 年</span><div class="bar"><i data-w="9" data-max="50"></i></div><b>9%</b></div>
+  <div class="row"><span>2020 年</span><div class="bar"><i data-w="33" data-max="50"></i></div><b>33%</b></div>
+  <div class="row"><span>2023 年</span><div class="bar"><i class="hot" data-w="43" data-max="50"></i></div><b>43%</b></div>
+  <h3 style="margin-top:18px">平均初婚年龄（男 / 女）</h3>
+  <div class="row"><span>2010 年</span><div class="bar"><i data-w="26" data-max="32"></i></div><b>26 / 24</b></div>
+  <div class="row"><span>2020 年</span><div class="bar"><i class="hot" data-w="29" data-max="32"></i></div><b>29 / 28</b></div>
+  <p class="src">初婚年龄条按男性年龄绘制。不孕率：1980 年代初约 2%，2020 年约 18%（作者 2023 年评论）。</p>
+ </div>
+</div></section>
+
+<section class="band sec" id="chain"><div class="wrap">
+ <h2>链条的强度取决于最弱的一环</h2>
+ <div class="two">
+  <div>
+   <p class="lead">作者认为生育率是一个“生态系统”：文化、经济、婚姻、生理、生态多个环节同时作用，只修一环没用。</p>
+   <p>点击各环节，看看“加固”它会发生什么。只要还有一环是红色，整条链的强度就不会改变。</p>
+   <div class="panel">
+    <div>整条链强度（= 最弱一环）：<b id="chainV"></b></div>
+    <div class="meter"><i id="chainM"></i></div>
+    <p class="out" id="chainOut"></p>
+    <button id="chainReset">全部重置</button>
+   </div>
+   <div class="note" style="margin-top:16px">政策难题：提高家庭收入份额是最好的选项，也能拉动消费，但会削弱政府财力和权力，作者认为当局不太可能这样做。日本靠消费税筹钱发生育补贴，“羊毛出在羊身上”，家庭可支配收入占 GDP 比重从 1994 年的 62% 降到 2024 年的 55%。</div>
+  </div>
+  <div class="chain" id="chainBox"></div>
+ </div>
+ <div class="panel" style="margin-top:24px">
+  <h3>家庭可支配收入占 GDP 比重：中国最低</h3>
+  <div id="incBars"></div>
+  <p class="src">中国 43%、日本 55%（2024）、台湾 55%（2025）来自作者 2026 年评论；美国 72%、英国 65% 来自作者 2023 年评论。</p>
+ </div>
+</div></section>
+
+<section class="band sec" id="future"><div class="wrap two">
+ <div>
+  <h2>补贴为什么救不回来</h2>
+  <p><b>日本模式：</b>降学费、托育、生育补贴、住房补助。TFR 从 2005 年的 1.26 短暂回升到 2015 年的 1.45，又跌到 2024 年的 1.15。中国现行政策是日本方案的缩小版，而中国的结构性约束更深。</p>
+  <p><b>北欧模式：</b>高福利让非婚生子女比例升到 50–70%，纳税人成了“公共父亲”。作者认为这种集体主义模式不可持续：芬兰 TFR 从 2010 年的 1.87 降到 2024 年的 1.25，瑞典从 2016 年的 1.85 降到 1.43。</p>
+  <p><b>“新质生产力”：</b>以创新对冲老龄化，会延长受教育年限，进一步推迟婚育。</p>
+  <p class="src">来源：作者 2023 年与 2026 年评论。</p>
+ </div>
+ <div>
+  <h3 style="margin-bottom:8px">作者的人口推演</h3>
+  <div class="scroll"><table>
+   <thead><tr><th>情景</th><th class="n">2050 年</th><th class="n">2100 年</th></tr></thead>
+   <tbody>
+    <tr><td>TFR 稳定在 1.1</td><td class="n">10.8 亿</td><td class="n">4.4 亿</td></tr>
+    <tr><td>TFR 稳定在 0.8</td><td class="n">&lt; 10.2 亿</td><td class="n">3.1 亿</td></tr>
+    <tr><td>联合国 WPP 2022（作者认为高估）</td><td class="n">—</td><td class="n">7.67 亿</td></tr>
+   </tbody>
+  </table></div>
+  <h3 style="margin:20px 0 8px">每位 65 岁以上老人，对应几名 20–64 岁劳动者</h3>
+  <div id="depBars"></div>
+  <p class="src">65 岁以上人口占比：2020 年 14%，2050 年 35%。来源：作者 2023 年评论。</p>
+ </div>
+</div></section>
+
+<section class="band sec" id="timeline"><div class="wrap two">
+ <div>
+  <h2>四十五年：从控制到求生</h2>
+  <p class="lead">作者自 2000 年起带头反对一胎化。2004 年，他在官方报纸发文呼吁结束一胎政策，打破了二十多年的舆论禁区。</p>
+  <p>2025 年中国出生人口 792 万，大约相当于 1738 年的水平，而当时中国总人口只有约 1.5 亿。</p>
+  <p class="src">来源：论文首页；作者 2026 年评论；作者简介。</p>
+ </div>
+ <ol class="tl">
+  <li><span class="y">1980</span>宋健团队预测 2080 年人口达 42.6 亿，一胎政策启动</li>
+  <li><span class="y">1991</span>TFR 跌破更替水平，作者认为此时就该停止一胎政策</li>
+  <li><span class="y">2000</span>普查 TFR 1.22，后被调整为 1.8；作者开始反对一胎政策</li>
+  <li><span class="y">2004</span>作者呼吁结束一胎政策的文章在官方报纸发表</li>
+  <li><span class="y">2013</span>《大国空巢》出版，最初被禁</li>
+  <li><span class="y">2016</span>全面二胎，当时预测 2025 年出生 1433 万</li>
+  <li><span class="y">2021</span>三胎政策</li>
+  <li><span class="y">2022</span>官方确认人口 60 年来首次负增长（作者估计 2018 年已开始）</li>
+  <li><span class="y">2025</span>出生人口 792 万，2024 年为 954 万</li>
+ </ol>
+</div></section>
+
+<footer class="band" id="sources"><div class="wrap">
+ <h3 style="margin-bottom:8px">资料说明</h3>
+ <p>论文全文在 Project MUSE 需要人机验证，无法自动读取。本页依据：①论文首页与摘要（你提供的截图）；②作者同期观点文章 <a href="https://asialink.unimelb.edu.au/diplomacy/can-china-reverse-its-demographic-decline/">Can China Reverse Its Demographic Decline?</a>（Project Syndicate，2026 年 1 月）；③<a href="https://asialink.unimelb.edu.au/diplomacy/article/china-dying-out/">China is dying out</a>（2023）。所有数字都是作者引用或估算的，不是独立核实的数据，其中多项与官方口径不同。摘要提到的“基于生物学智慧的新范式”具体包含哪些措施，在可读材料中没有展开，本页不作推测。</p>
+ <p>论文页面：<a href="https://muse.jhu.edu/issue/58168">muse.jhu.edu/issue/58168</a></p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const watch=(el,fn)=>{const ro=new ResizeObserver(fn);ro.observe(el);return ro};
+
+/* hero: births */
+const births=[["1990",23.7,"普查"],["2000",14.2,"普查"],["2022",9.56,""],["2024",9.54,""],["2025",7.92,""]];
+const heroSvg=$('#hero');
+let heroDrawn=false;
+const drawHero=()=>{
+ const W=heroSvg.clientWidth,H=heroSvg.clientHeight;if(!W)return;
+ const m={l:8,r:8,t:44,b:34},max=25,n=births.length+1,gap=W<520?10:22;
+ const bw=(W-m.l-m.r-gap*(n-1))/n,y=v=>m.t+(H-m.t-m.b)*(1-v/max);
+ let o='';
+ births.forEach((d,i)=>{const x=m.l+i*(bw+gap),last=i===births.length-1;
+  o+=`<rect class="hb" x="${x}" y="${y(d[1])}" width="${bw}" height="${H-m.b-y(d[1])}" fill="${last?'#ffffff':'#f0a8ae'}" style="transform-origin:${x}px ${H-m.b}px"/>`;
+  o+=`<text x="${x+bw/2}" y="${y(d[1])-8}" text-anchor="middle" fill="#fff" style="font-weight:700;font-size:${last?16:13}px;stroke:none">${d[1]} 百万</text>`;
+  o+=`<text x="${x+bw/2}" y="${H-m.b+20}" text-anchor="middle" fill="#f5cfd2" style="stroke:none">${d[0]}${d[2]&&W>=520?'（'+d[2]+'）':''}</text>`;});
+ const x=m.l+births.length*(bw+gap);
+ o+=`<rect x="${x}" y="${y(14.33)}" width="${bw}" height="${H-m.b-y(14.33)}" fill="none" stroke="#fff" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+ o+=`<text x="${x+bw/2}" y="${y(14.33)-8}" text-anchor="middle" fill="#fff" style="stroke:none">14.33 百万</text>`;
+ o+=`<text x="${x+bw/2}" y="${H-m.b+20}" text-anchor="middle" fill="#f5cfd2" style="stroke:none">${W<520?'2016 预测':'2016 年对 2025 的预测'}</text>`;
+ o+=`<text x="${m.l}" y="18" fill="#fff" style="stroke:none;font-weight:700;font-size:15px">中国每年出生人口：2025 年只有当年预测的 55%</text>`;
+ heroSvg.innerHTML=o;
+ if(!heroDrawn&&!reduce){heroDrawn=true;heroSvg.querySelectorAll('.hb').forEach((r,i)=>r.animate([{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:900,delay:i*140,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}))}
+};
+const heroRO=watch(heroSvg,drawHero);
+
+/* projections */
+const curves={
+ song:{name:'宋健预测：42.6 亿',pts:[[1980,1],[2000,1.6],[2020,2.4],[2040,3.1],[2060,3.7],[2080,4.26]],col:'--slate',dash:'6 5'},
+ yi:{name:'作者：约 16 亿见顶',pts:[[1980,1],[2000,1.3],[2020,1.5],[2040,1.6],[2060,1.58],[2080,1.5]],col:'--mute',dash:''},
+ real:{name:'实际：约 14 亿后下降',pts:[[1980,1],[2000,1.27],[2018,1.4],[2025,1.39],[2050,1.08],[2080,0.7]],col:'--red',dash:''}};
+const on={song:true,yi:true,real:true};
+const projSvg=$('#proj');
+const drawProj=()=>{
+ const W=projSvg.clientWidth,H=projSvg.clientHeight;if(!W)return;
+ const m={l:40,r:W<520?12:120,t:16,b:28};
+ const X=t=>m.l+(W-m.l-m.r)*(t-1980)/100,Y=v=>m.t+(H-m.t-m.b)*(1-v/4.5);
+ let o='';
+ [0,1,2,3,4].forEach(v=>{o+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--line')}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" fill="${css('--mute')}">${v?v+"0亿":"0"}</text>`});
+ [1980,2030,2080].forEach(t=>{o+=`<text x="${X(t)}" y="${H-8}" text-anchor="middle" fill="${css('--mute')}">${t}</text>`});
+ Object.entries(curves).forEach(([k,c])=>{if(!on[k])return;
+  const d='M'+c.pts.map(p=>X(p[0])+','+Y(p[1])).join('L');const last=c.pts[c.pts.length-1];
+  o+=`<path class="pc" d="${d}" fill="none" stroke="${css(c.col)}" stroke-width="3" stroke-dasharray="${c.dash}"/>`;
+  if(W>=520)o+=`<text x="${X(last[0])+8}" y="${Y(last[1])+4}" fill="${css(c.col)}" style="font-weight:700">${c.name.split('：')[1]}</text>`;});
+ projSvg.innerHTML=o.replace(/<text /g,'<text style="paint-order:stroke;stroke:'+css('--panel')+';stroke-width:4px" ');
+};
+const projRO=watch(projSvg,drawProj);
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{on[b.dataset.c]=!on[b.dataset.c];b.setAttribute('aria-pressed',on[b.dataset.c]);drawProj()}));
+
+/* generations */
+const genSvg=$('#gen'),tfr=$('#tfr'),shock=$('#shock');
+const drawGen=()=>{
+ const W=genSvg.clientWidth,H=genSvg.clientHeight;if(!W)return;
+ const t=+tfr.value;$('#tfrv').textContent=t.toFixed(2);
+ const pops=[100];let p=shock.checked?60:100;
+ for(let g=1;g<4;g++){p=p*t/2.1;pops.push(p)}
+ const col=(W)/4,rMax=Math.min(col/2-6,(H-60)/2),r0=rMax*0.55;
+ let o='';
+ pops.forEach((v,i)=>{const cx=col*i+col/2,cy=(H-30)/2+6;let r=r0*Math.sqrt(v/100);const clip=r>rMax;r=Math.min(r,rMax);
+  if(i===0&&shock.checked){o+=`<circle cx="${cx}" cy="${cy}" r="${r0}" fill="${css('--rose')}"/><circle cx="${cx}" cy="${cy}" r="${r0*Math.sqrt(.6)}" fill="${css('--red')}"/>`}
+  else o+=`<circle class="gc" cx="${cx}" cy="${cy}" r="${Math.max(r,1.5)}" fill="${css(v>=100?'--slate':'--red')}" opacity="${clip?.6:1}"/>`;
+  o+=`<text x="${cx}" y="${H-24}" text-anchor="middle" fill="${css('--ink')}" style="font-weight:700">${i===0&&shock.checked?'100→60':Math.round(v)}${clip?'+':''}</text>`;
+  o+=`<text x="${cx}" y="${H-6}" text-anchor="middle" fill="${css('--mute')}">第 ${i} 代</text>`;});
+ genSvg.innerHTML=o;
+ const end=pops[3];
+ $('#genOut').innerHTML=end>=100?`三代之后人口达到 <strong>${Math.round(end)}</strong>，已超过冲击前的 100：失血后“造血”正常，很快补回。`:`三代之后只剩 <strong>${Math.round(end)}</strong>（冲击前为 100）。每代都在缩小，没有反弹：这就是“再生障碍性贫血”。`;
+};
+const genRO=watch(genSvg,drawGen);
+tfr.addEventListener('input',drawGen);shock.addEventListener('change',drawGen);
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{tfr.value=b.dataset.t;drawGen()}));
+
+/* density */
+const dens=[["美国城区",1500,"800–2,000"],["东京",6000,"约 6,000"],["中国平均",8900,"约 8,900"],["一二线热点区",25000,"20,000–30,000"]];
+const densSvg=$('#dens');
+const drawDens=()=>{
+ const W=densSvg.clientWidth,H=densSvg.clientHeight;if(!W)return;
+ const cols=W<520?2:4,rows=Math.ceil(dens.length/cols),cw=W/cols,ch=H/rows,side=Math.min(cw-16,ch-46);
+ let o='';
+ dens.forEach((d,i)=>{const x0=(i%cols)*cw+(cw-side)/2,y0=Math.floor(i/cols)*ch+4;let s=1234+i*99;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  o+=`<rect x="${x0}" y="${y0}" width="${side}" height="${side}" fill="none" stroke="${css('--line')}" stroke-width="1.5"/>`;
+  const n=Math.round(d[1]/100),rad=Math.max(1.3,side/90);
+  for(let k=0;k<n;k++)o+=`<circle cx="${x0+rad+rnd()*(side-2*rad)}" cy="${y0+rad+rnd()*(side-2*rad)}" r="${rad}" fill="${css(i>1?'--red':'--slate')}"/>`;
+  o+=`<text x="${x0+side/2}" y="${y0+side+18}" text-anchor="middle" fill="${css('--ink')}" style="font-weight:700">${d[0]}</text><text x="${x0+side/2}" y="${y0+side+36}" text-anchor="middle" fill="${css('--mute')}">${d[2]} 人</text>`;});
+ densSvg.innerHTML=o;
+};
+const densRO=watch(densSvg,drawDens);
+
+/* bars */
+const rowHTML=(a,v,max,lab,hot)=>`<div class="row"><span>${a}</span><div class="bar"><i class="${hot?'hot':''}" data-w="${v}" data-max="${max}"></i></div><b>${lab}</b></div>`;
+$('#incBars').innerHTML=[["美国",72],["英国",65],["日本",55],["台湾",55],["中国",43]].map(d=>rowHTML(d[0],d[1],80,d[1]+'%',d[0]==='中国')).join('');
+$('#depBars').innerHTML=[["2020 年",5],["2035 年",2.4],["2050 年",1.6]].map(d=>rowHTML(d[0],d[1],5.5,d[1]+' 人',d[1]<2)).join('');
+const fillBars=()=>document.querySelectorAll('.bar i').forEach(i=>i.style.width=(100*i.dataset.w/i.dataset.max)+'%');
+requestAnimationFrame(()=>requestAnimationFrame(fillBars));
+
+/* chain */
+const links=[
+ ["文化","现代化瓦解儒家生育观及其经济基础；一胎化使“一个或不生”成为社会常态"],
+ ["经济","家庭可支配收入仅占 GDP 43%；房地产泡沫推高养育成本"],
+ ["婚姻","性别比失衡、学历倒挂；25–29 岁女性未婚 43%"],
+ ["生理","晚婚晚育；不孕率从约 2% 升到 18%"],
+ ["生态","城市密度 8,900 人/km²，热点区 2–3 万"],
+ ["政策与数据","预测一再高估生育率，政策方向长期偏差"]];
+const strong=links.map(()=>false);
+const drawChain=()=>{
+ $('#chainBox').innerHTML=links.map((l,i)=>`<button class="link ${strong[i]?'ok':'weak'}" data-i="${i}" aria-pressed="${strong[i]}"><span class="t">${strong[i]?'已加固：':'薄弱：'}${l[0]}</span><span class="d">${l[1]}</span></button>`).join('');
+ const k=strong.filter(Boolean).length,all=k===links.length;
+ $('#chainV').textContent=all?'强':'弱';
+ $('#chainM').style.width=all?'100%':'12%';
+ $('#chainOut').innerHTML=all?'所有环节都已加固，生育率才<strong>有可能</strong>回升。作者也承认，至今没有哪个国家做到过。':`已加固 ${k} / ${links.length} 环，链条强度<strong>没有变化</strong>：还有 ${links.length-k} 环薄弱。`;
+};
+$('#chainBox').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;strong[+b.dataset.i]=!strong[+b.dataset.i];drawChain();$('#chainBox').querySelector(`[data-i="${b.dataset.i}"]`).focus()});
+$('#chainReset').addEventListener('click',()=>{strong.fill(false);drawChain()});
+drawChain();
+
+/* redraw on theme change */
+const themeMO=new MutationObserver(()=>{drawProj();drawGen();drawDens()});
+themeMO.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
